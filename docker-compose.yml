@@ -1,0 +1,16 @@
+version: "3.8"
+
+services:
+  taskvault:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: taskvault-app
+    ports:
+      - "${PORT:-8080}:80"
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "wget", "-q", "--spider", "http://localhost:80"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
